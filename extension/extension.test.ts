@@ -467,3 +467,24 @@ test("long output is cut at a line boundary and saved in full", async (t) => {
   assert.match(result.content[0].text, /^x+\n\n\[Output truncated to /);
   assert.equal(await readFile(result.details.fullOutputPath, "utf8"), full);
 });
+
+test("LUMINA_TLS reaches the MCP server only as the host set it", async (t) => {
+  const original = process.env.LUMINA_TLS;
+  t.after(() => {
+    if (original === undefined) delete process.env.LUMINA_TLS;
+    else process.env.LUMINA_TLS = original;
+  });
+  const mcp = mockMcp(t);
+  for (const value of ["false", "true", undefined]) {
+    if (value === undefined) delete process.env.LUMINA_TLS;
+    else process.env.LUMINA_TLS = value;
+    const host = createHost("omp");
+    await host.start();
+    await host.execute("list_databases");
+    await host.shutdown();
+    const transport = mcp.connect.mock.calls.at(-1)!.arguments[0] as unknown as {
+      _serverParams: { env: Record<string, string> };
+    };
+    assert.equal(transport._serverParams.env.LUMINA_TLS, value);
+  }
+});

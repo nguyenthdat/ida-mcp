@@ -34,6 +34,7 @@ const MCP_ENVIRONMENT_VARIABLES = [
   "IDA_NEXUS_STATE_DIR",
   "IDA_MCP_STATE_DIR",
   "IDA_MCP_IDLE_TIMEOUT",
+  "LUMINA_TLS",
 ] as const;
 
 export type IdaAgent = "pi" | "omp" | "opencode";

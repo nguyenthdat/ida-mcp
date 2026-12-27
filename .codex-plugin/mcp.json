@@ -18,7 +18,8 @@
       "IDA_NEXUS_STATE_DIR",
       "IDA_MCP_STATE_DIR",
       "IDAPYTHON_VENV_EXECUTABLE",
-      "IDA_NEXUS_IDALIB_ONLY"
+      "IDA_NEXUS_IDALIB_ONLY",
+      "LUMINA_TLS"
     ]
   }
 }

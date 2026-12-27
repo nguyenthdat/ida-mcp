@@ -99,9 +99,10 @@ Agent hosts start the MCP server without the user's shell environment, so
 the agent plugin manifests forward an explicit allowlist
 (`MCP_ENVIRONMENT_VARIABLES`): the state and ID variables above, `IDAUSR`,
 `IDAPYTHON_VENV_EXECUTABLE` so the `idat` workers Nexus starts use the IDA
-Python that hcli configured, and `IDA_NEXUS_IDALIB_ONLY` for operators who
-keep workers in the client's idalib. Empty forwarded values are unset again
-at startup.
+Python that hcli configured, `IDA_NEXUS_IDALIB_ONLY` for operators who keep
+workers in the client's idalib, and `LUMINA_TLS`, which IDA reads only from its
+environment at startup, for private Lumina servers without TLS. Empty
+forwarded values are unset again at startup.
 
 `IDA_MCP_ID` supplies an optional trusted process-level correlation ID.
 Transcript paths are carried out-of-band or in MCP request metadata using the
